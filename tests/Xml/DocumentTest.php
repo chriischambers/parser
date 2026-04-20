@@ -4,6 +4,8 @@ namespace Laravie\Parser\TestCase\Xml;
 
 use Laravie\Parser\Xml\Document;
 use Mockery as m;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class DocumentTest extends TestCase
@@ -18,9 +20,8 @@ class DocumentTest extends TestCase
 
     /**
      * Test Laravie\Parser\Xml\Document::rebase() method.
-     *
-     * @test
      */
+    #[Test]
     public function it_can_rebase_document()
     {
         $expected = '<foo><bar>foobar</bar></foo>';
@@ -40,9 +41,8 @@ class DocumentTest extends TestCase
 
     /**
      * Test Laravie\Parser\Xml\Document::namespaced() method.
-     *
-     * @test
      */
+    #[Test]
     public function it_can_read_namespaced_document()
     {
         $stub = new DocumentStub;
@@ -62,9 +62,8 @@ class DocumentTest extends TestCase
 
     /**
      * Test Laravie\Parser\Xml\Document::setContent() method.
-     *
-     * @test
      */
+    #[Test]
     public function it_can_manually_set_content()
     {
         $expected = '<foo><bar>foobar</bar></foo>';
@@ -82,9 +81,8 @@ class DocumentTest extends TestCase
 
     /**
      * Test Laravie\Parser\Xml\Document::getContent() method.
-     *
-     * @test
      */
+    #[Test]
     public function it_can_get_content()
     {
         $expected = '<foo><bar>foobar</bar></foo>';
@@ -102,11 +100,9 @@ class DocumentTest extends TestCase
 
     /**
      * Test Laravie\Parser\Xml\Document::parse() method.
-     *
-     * @test
-     *
-     * @dataProvider dataCollectionProvider
      */
+    #[Test]
+    #[DataProvider('dataCollectionProvider')]
     public function it_can_parse_content($content, $schema, $expected)
     {
         $stub = new DocumentStub;
@@ -120,9 +116,8 @@ class DocumentTest extends TestCase
 
     /**
      * Test Laravie\Parser\Xml\Document::parse() method with tags.
-     *
-     * @test
      */
+    #[Test]
     public function it_can_parse_with_tag()
     {
         $expected = [
@@ -569,7 +564,7 @@ class DocumentTest extends TestCase
         ];
     }
 
-    /** @test */
+    #[Test]
     public function testParseValueCollectionMultiLevels()
     {
         $expected = [
@@ -711,7 +706,7 @@ class DocumentTest extends TestCase
         $this->assertEquals($expected, $data);
     }
 
-    /** @test */
+    #[Test]
     public function testParseValueCollectionMultiLevelsPartTwo()
     {
         $expected = [
